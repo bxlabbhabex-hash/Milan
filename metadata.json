@@ -1,0 +1,8 @@
+{
+  "name": "Milan",
+  "description": "A premium matrimonial platform featuring AI-powered matchmaking, comprehensive profile management, and an advanced admin dashboard for community moderation.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

@@ -1,0 +1,20 @@
+
+{
+  "name": "milan-matrimony",
+  "version": "1.1.0",
+  "description": "Premium Matrimonial Platform with AI Matchmaking & SQL Backend",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "install-prod": "node install.js && npm install",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "dotenv": "^16.3.1",
+    "sqlite3": "^5.1.7",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5"
+  }
+}

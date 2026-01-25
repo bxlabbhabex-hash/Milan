@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milan - System Initialization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #020617;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .milan-gradient {
+            background: linear-gradient(135deg, #e11d48 0%, #fb7185 100%);
+        }
+
+        .step-inactive { opacity: 0.3; filter: grayscale(1); }
+        
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(225, 29, 72, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+            animation: float 20s infinite alternate;
+        }
+
+        @keyframes float {
+            0% { transform: translate(-20%, -20%) rotate(0deg); }
+            100% { transform: translate(20%, 20%) rotate(360deg); }
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #e11d48;
+            box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="blob" style="top: -10%; left: -10%;"></div>
+    <div class="blob" style="bottom: -10%; right: -10%; background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, transparent 70%);"></div>
+
+    <div class="max-w-xl w-full mx-4 relative z-10">
+        <div class="glass rounded-[3rem] p-8 md:p-12 overflow-hidden relative">
+            <!-- Header -->
+            <div class="text-center mb-10">
+                <div class="w-20 h-20 milan-gradient rounded-3xl mx-auto flex items-center justify-center mb-6 shadow-2xl shadow-rose-900/40">
+                    <i class="fa-solid fa-microchip text-3xl text-white"></i>
+                </div>
+                <h1 style="font-family: 'Playfair Display';" class="text-4xl font-bold mb-2">Platform Initialization</h1>
+                <p class="text-slate-400 text-xs font-black uppercase tracking-[0.3em]">Milan Matrimonial Core v1.1</p>
+            </div>
+
+            <!-- Steps Progress -->
+            <div class="flex justify-between mb-12 px-4">
+                <div id="step-1-indicator" class="flex flex-col items-center">
+                    <div class="w-10 h-10 rounded-full border-2 border-rose-500 flex items-center justify-center text-rose-500 font-bold mb-2">1</div>
+                    <span class="text-[8px] font-bold uppercase tracking-widest text-rose-500">Database</span>
+                </div>
+                <div class="flex-grow h-px bg-slate-800 mt-5 mx-4"></div>
+                <div id="step-2-indicator" class="flex flex-col items-center step-inactive">
+                    <div class="w-10 h-10 rounded-full border-2 border-slate-700 flex items-center justify-center text-slate-500 font-bold mb-2">2</div>
+                    <span class="text-[8px] font-bold uppercase tracking-widest text-slate-500">Intelligence</span>
+                </div>
+                <div class="flex-grow h-px bg-slate-800 mt-5 mx-4"></div>
+                <div id="step-3-indicator" class="flex flex-col items-center step-inactive">
+                    <div class="w-10 h-10 rounded-full border-2 border-slate-700 flex items-center justify-center text-slate-500 font-bold mb-2">3</div>
+                    <span class="text-[8px] font-bold uppercase tracking-widest text-slate-500">Deploy</span>
+                </div>
+            </div>
+
+            <!-- Forms -->
+            <form id="setupForm" class="space-y-6">
+                <!-- Step 1: Database -->
+                <div id="step-1" class="space-y-4 animate-in fade-in slide-in-from-right-4 duration-500">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">DB Host</label>
+                            <input type="text" name="db_host" value="localhost" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-sm" placeholder="localhost">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">DB Name</label>
+                            <input required type="text" name="db_name" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-sm" placeholder="milan_db">
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">DB User</label>
+                        <input required type="text" name="db_user" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-sm" placeholder="milan_admin">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">DB Password</label>
+                        <input type="password" name="db_pass" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-sm" placeholder="••••••••">
+                    </div>
+                    <button type="button" onclick="goToStep(2)" class="w-full milan-gradient text-white font-black py-4 rounded-2xl text-[10px] uppercase tracking-[0.3em] shadow-xl hover:scale-[1.02] transition-all mt-6">Continue to Intelligence</button>
+                </div>
+
+                <!-- Step 2: Intelligence -->
+                <div id="step-2" class="hidden space-y-4 animate-in fade-in slide-in-from-right-4 duration-500">
+                    <div class="p-6 bg-rose-500/10 border border-rose-500/20 rounded-3xl mb-6">
+                        <p class="text-xs text-rose-200 leading-relaxed font-medium italic">
+                            "Milan utilizes Google Gemini AI to analyze compatibility and generate insights. An API Key is mandatory for these features."
+                        </p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Gemini API Key</label>
+                        <input required type="text" name="api_key" class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-sm font-mono" placeholder="AIzaSy...">
+                    </div>
+                    <div class="flex gap-4 mt-6">
+                        <button type="button" onclick="goToStep(1)" class="flex-1 bg-white/5 border border-white/10 text-white font-black py-4 rounded-2xl text-[10px] uppercase tracking-[0.2em] hover:bg-white/10 transition-all">Back</button>
+                        <button type="button" onclick="goToStep(3)" class="flex-[2] milan-gradient text-white font-black py-4 rounded-2xl text-[10px] uppercase tracking-[0.3em] shadow-xl hover:scale-[1.02] transition-all">Review & Deploy</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Deployment -->
+                <div id="step-3" class="hidden space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-white/5 rounded-2xl">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase">Database Link</span>
+                            <span id="review-db" class="text-xs font-bold text-emerald-400">Ready</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-white/5 rounded-2xl">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase">AI Capability</span>
+                            <span id="review-ai" class="text-xs font-bold text-emerald-400">Locked</span>
+                        </div>
+                    </div>
+
+                    <div id="install-feedback" class="hidden p-4 bg-slate-900 rounded-2xl border border-white/10">
+                        <div class="flex items-center gap-3">
+                            <i id="feedback-icon" class="fa-solid fa-circle-notch animate-spin text-rose-500"></i>
+                            <span id="feedback-text" class="text-[10px] font-black uppercase tracking-widest">Provisioning Tables...</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button type="button" id="backBtn" onclick="goToStep(2)" class="flex-1 bg-white/5 border border-white/10 text-white font-black py-4 rounded-2xl text-[10px] uppercase tracking-[0.2em] hover:bg-white/10 transition-all">Back</button>
+                        <button type="submit" id="deployBtn" class="flex-[2] milan-gradient text-white font-black py-4 rounded-2xl text-[10px] uppercase tracking-[0.3em] shadow-xl hover:scale-[1.02] transition-all">Initialize Core</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Success State -->
+            <div id="success-state" class="hidden text-center py-10 animate-in zoom-in-95 duration-700">
+                <div class="w-24 h-24 bg-emerald-500/20 text-emerald-500 rounded-full mx-auto flex items-center justify-center text-4xl mb-8 border border-emerald-500/30">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+                <h2 style="font-family: 'Playfair Display';" class="text-4xl font-bold mb-4">Core Activated</h2>
+                <p class="text-slate-400 text-sm mb-10 max-w-xs mx-auto">Milan has been successfully integrated with your infrastructure.</p>
+                
+                <div class="p-6 bg-rose-600/10 border border-rose-500/20 rounded-3xl mb-8">
+                    <p class="text-[10px] font-black text-rose-500 uppercase tracking-widest mb-2">Security Directive</p>
+                    <p class="text-[9px] text-slate-400 font-bold uppercase leading-relaxed">Delete <span class="text-white">setup.html</span> and <span class="text-white">setup.php</span> from your server immediately.</p>
+                </div>
+
+                <a href="index.html" class="inline-block w-full milan-gradient text-white font-black py-5 rounded-2xl text-[10px] uppercase tracking-[0.4em] shadow-2xl shadow-rose-900/40">Launch Platform</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToStep(step) {
+            // Hide all steps
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+
+            // Show target
+            document.getElementById('step-' + step).classList.remove('hidden');
+
+            // Update indicators
+            for(let i=1; i<=3; i++) {
+                const indicator = document.getElementById('step-' + i + '-indicator');
+                const circle = indicator.querySelector('div');
+                const span = indicator.querySelector('span');
+
+                if (i <= step) {
+                    indicator.classList.remove('step-inactive');
+                    circle.className = 'w-10 h-10 rounded-full border-2 border-rose-500 flex items-center justify-center text-rose-500 font-bold mb-2';
+                    span.className = 'text-[8px] font-bold uppercase tracking-widest text-rose-500';
+                } else {
+                    indicator.classList.add('step-inactive');
+                    circle.className = 'w-10 h-10 rounded-full border-2 border-slate-700 flex items-center justify-center text-slate-500 font-bold mb-2';
+                    span.className = 'text-[8px] font-bold uppercase tracking-widest text-slate-500';
+                }
+            }
+
+            if (step === 3) {
+                const formData = new FormData(document.getElementById('setupForm'));
+                document.getElementById('review-db').innerText = formData.get('db_name');
+                document.getElementById('review-ai').innerText = formData.get('api_key') ? 'Active' : 'Locked';
+            }
+        }
+
+        document.getElementById('setupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const deployBtn = document.getElementById('deployBtn');
+            const backBtn = document.getElementById('backBtn');
+            const feedback = document.getElementById('install-feedback');
+            const feedbackText = document.getElementById('feedback-text');
+
+            deployBtn.disabled = true;
+            backBtn.classList.add('hidden');
+            feedback.classList.remove('hidden');
+
+            try {
+                const response = await fetch('setup.php', {
+                    method: 'POST',
+                    body: new FormData(form)
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    feedbackText.innerText = "Synchronization Complete!";
+                    setTimeout(() => {
+                        document.getElementById('setupForm').classList.add('hidden');
+                        document.getElementById('step-1-indicator').parentElement.classList.add('hidden');
+                        document.getElementById('success-state').classList.remove('hidden');
+                    }, 1000);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (err) {
+                feedback.className = 'p-4 bg-rose-500/10 rounded-2xl border border-rose-500/20';
+                document.getElementById('feedback-icon').className = 'fa-solid fa-triangle-exclamation text-rose-500';
+                feedbackText.innerText = err.message;
+                deployBtn.disabled = false;
+                backBtn.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
